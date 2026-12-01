@@ -20,6 +20,20 @@ Trading assisté par IA pour la CEDEAO, le Nigeria et le Kenya. Français et ang
 - Pages : accueil, tarifs, connexion, inscription, tableau de bord
 - FR / EN
 
+### Landing page (accueil)
+
+Reconstruite de bout en bout : contenu, interface et capture de contacts.
+
+- **Contenu** : `src/lib/landing.ts` (FR / EN, typé : les deux langues ont les mêmes clés).
+- **Sections** : `src/components/landing/sections.tsx` (accroche, fonctionnalités, étapes, FAQ, inscription, appel final).
+- **Tarifs** : `src/components/landing/PlansSection.tsx` lit la table `plans`. Si la base est indisponible, la section est masquée plutôt que d'afficher des prix inexacts.
+- **Inscription à la lettre d'information** : formulaire client `LeadForm.tsx` → `POST /api/landing/lead` (`src/app/api/landing/lead/route.ts`) → fonction SQL `public.submit_landing_lead` (migration `0002_landing.sql`).
+  - Validation de l'e-mail et de la langue côté serveur et côté base.
+  - Consentement obligatoire, champ piège anti-robot, vérification de l'origine (anti-CSRF), limite de taille de corps (2 Ko).
+  - Réponse identique pour une nouvelle adresse et un doublon (pas d'énumération d'e-mails).
+  - Limite de débit en mémoire, par instance : elle freine les rafales simples mais ne remplace pas une protection au niveau de l'hébergeur.
+  - La table `landing_leads` n'est lisible par aucun rôle public. Consultation par le tableau de bord Supabase uniquement.
+
 Hors étape 1 (prochaines étapes) : analyse de captures, calendrier économique, moteur de signaux, EA MT5, webhooks de paiement, remboursement automatique des crédits en cas d'échec.
 
 ## Installation locale
@@ -40,11 +54,13 @@ npm run dev
 | `NEXT_PUBLIC_AFFILIATE_VPS_URL` | Lien affilié VPS (optionnel) |
 | `NEXT_PUBLIC_AFFILIATE_EXNESS_URL` | Lien affilié Exness (optionnel) |
 
+Les variables `NEXT_PUBLIC_*` sont figées au moment du build (y compris côté serveur). Après un changement, il faut reconstruire l'application.
+
 La clé `service_role` ne doit jamais apparaître dans ce dépôt ni dans une variable `NEXT_PUBLIC_*`. Elle servira uniquement aux webhooks de paiement, côté serveur, dans une étape ultérieure.
 
 ## Base de données
 
-Appliquer `supabase/migrations/0001_init.sql` sur le projet Supabase ProfityX (SQL Editor ou `supabase db push`).
+Appliquer dans l'ordre `supabase/migrations/0001_init.sql`, puis `0002_landing.sql`, sur le projet Supabase ProfityX (SQL Editor ou `supabase db push`).
 
 Règles de sécurité :
 - Les tables de crédits, abonnements et paiements n'ont aucune politique d'écriture pour `anon` / `authenticated`.

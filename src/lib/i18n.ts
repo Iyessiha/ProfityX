@@ -9,22 +9,6 @@ const messages = {
     navDashboard: 'Tableau de bord',
     navLogout: 'Déconnexion',
 
-    heroTitle: "Analyse de trading assistée par IA, pensée pour l'Afrique de l'Ouest et le Kenya",
-    heroText:
-      "Analysez vos graphiques à partir d'une capture, suivez le calendrier économique et recevez des signaux IA. Un système de crédits transparent : vous payez ce que vous utilisez, rien de plus.",
-    heroCta: 'Commencer avec 20 crédits offerts',
-    heroSecondary: 'Voir les tarifs',
-
-    feat1Title: 'Analyse de capture',
-    feat1Text: "Envoyez une capture de graphique : l'IA décrit la structure, les niveaux clés et les scénarios possibles.",
-    feat2Title: 'Calendrier économique',
-    feat2Text: 'Les publications susceptibles de faire bouger les marchés, avec votre fuseau horaire.',
-    feat3Title: 'Signaux IA',
-    feat3Text: "Des idées de trade commentées, avec un niveau d'invalidation. Information uniquement, pas un conseil financier.",
-    feat4Title: 'Exécution via EA MT5',
-    feat4Text:
-      "Un Expert Advisor que vous installez vous-même, avec contrôle de risque local et arrêt d'urgence. Vos identifiants MT5 ne sont jamais stockés sur nos serveurs.",
-
     riskTitle: 'Avertissement sur les risques',
     riskText:
       "Le trading de CFD, de Forex et d'autres instruments à effet de levier comporte un risque élevé de perte de la totalité de votre capital. Les analyses et signaux sont générés par une IA et peuvent se tromper. Les performances passées ne préjugent pas des résultats futurs. Aucun gain n'est garanti. Ne tradez qu'avec des fonds que vous pouvez vous permettre de perdre.",
@@ -94,22 +78,6 @@ const messages = {
     navSignup: 'Create account',
     navDashboard: 'Dashboard',
     navLogout: 'Log out',
-
-    heroTitle: 'AI-assisted trading analysis, built for West Africa and Kenya',
-    heroText:
-      'Analyse your charts from a screenshot, follow the economic calendar and receive AI signals. A transparent credit system: you pay for what you use, nothing more.',
-    heroCta: 'Start with 20 free credits',
-    heroSecondary: 'See pricing',
-
-    feat1Title: 'Chart screenshot analysis',
-    feat1Text: 'Send a chart screenshot: the AI describes the structure, key levels and possible scenarios.',
-    feat2Title: 'Economic calendar',
-    feat2Text: 'Releases likely to move markets, shown in your time zone.',
-    feat3Title: 'AI signals',
-    feat3Text: 'Commented trade ideas with an invalidation level. For information only, not financial advice.',
-    feat4Title: 'Execution via MT5 EA',
-    feat4Text:
-      'An Expert Advisor you install yourself, with local risk control and an emergency stop. Your MT5 credentials are never stored on our servers.',
 
     riskTitle: 'Risk warning',
     riskText:
